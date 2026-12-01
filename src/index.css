@@ -1,0 +1,372 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cairo', system-ui, sans-serif;
+    --font-body: 'Tajawal', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* 3D Book Stage Perspective & Hardware-Accelerated Transforms */
+.book-stage {
+  perspective: 2400px;
+  perspective-origin: 50% 48%;
+}
+
+.book-assembly {
+  transform-style: preserve-3d;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.book-cover-flap {
+  transform-style: preserve-3d;
+  transform-origin: right center;
+  transition: transform 1050ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.book-cover-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.book-cover-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(180deg);
+}
+
+/* Realistic paper surface & spine gutter shading */
+.paper-page {
+  background-color: #FAF6ED;
+  background-image:
+    radial-gradient(rgba(120, 96, 64, 0.045) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(244, 236, 220, 0.25) 100%);
+  background-size: 22px 22px, 100% 100%;
+}
+
+.gutter-shadow-right {
+  box-shadow: inset 24px 0 32px -18px rgba(38, 28, 16, 0.26);
+}
+
+.gutter-shadow-left {
+  box-shadow: inset -24px 0 32px -18px rgba(38, 28, 16, 0.26);
+}
+
+/* Animated 3D page flip sheet */
+.flip-sheet {
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+@keyframes pageFlipNextRTL {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(180deg);
+  }
+}
+
+@keyframes pageFlipPrevRTL {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(-180deg);
+  }
+}
+
+.animate-flip-next {
+  transform-origin: right center;
+  animation: pageFlipNextRTL 620ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+.animate-flip-prev {
+  transform-origin: left center;
+  animation: pageFlipPrevRTL 620ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+/* Subtle animated diagram motions inside book pages */
+@keyframes seismicWaveExpand {
+  0% {
+    transform: scale(0.25);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes plateDriftLeft {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(-8px);
+  }
+}
+
+@keyframes plateDriftRight {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(8px);
+  }
+}
+
+@keyframes magmaRise {
+  0% {
+    transform: translateY(10px);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(10px);
+    opacity: 0.55;
+  }
+}
+
+@keyframes waveSurge {
+  0% {
+    transform: translateX(14px) scaleY(0.88);
+  }
+  50% {
+    transform: translateX(-6px) scaleY(1.08);
+  }
+  100% {
+    transform: translateX(14px) scaleY(0.88);
+  }
+}
+
+@keyframes gentleTremor {
+  0%, 100% {
+    transform: translateX(0px) rotate(0deg);
+  }
+  20% {
+    transform: translateX(-2px) rotate(-1.5deg);
+  }
+  40% {
+    transform: translateX(2px) rotate(1.5deg);
+  }
+  60% {
+    transform: translateX(-1.5px) rotate(-1deg);
+  }
+  80% {
+    transform: translateX(1.5px) rotate(1deg);
+  }
+}
+
+@keyframes faultSlipUp {
+  0%, 20% {
+    transform: translate(0px, 0px);
+  }
+  55%, 80% {
+    transform: translate(5px, -6px);
+  }
+  100% {
+    transform: translate(0px, 0px);
+  }
+}
+
+@keyframes mountainUplift {
+  0%, 100% {
+    transform: scaleY(0.82);
+  }
+  50% {
+    transform: scaleY(1.08);
+  }
+}
+
+@keyframes plumeFloat {
+  0% {
+    transform: translateY(4px) scale(0.86);
+    opacity: 0.7;
+  }
+  60% {
+    transform: translateY(-10px) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-16px) scale(1.22);
+    opacity: 0.15;
+  }
+}
+
+.anim-wave-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: seismicWaveExpand 2.2s ease-out infinite;
+}
+.anim-wave-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: seismicWaveExpand 2.2s ease-out 0.75s infinite;
+}
+.anim-wave-3 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: seismicWaveExpand 2.2s ease-out 1.5s infinite;
+}
+.anim-drift-left {
+  animation: plateDriftLeft 3.4s ease-in-out infinite;
+}
+.anim-drift-right {
+  animation: plateDriftRight 3.4s ease-in-out infinite;
+}
+.anim-magma {
+  animation: magmaRise 2.4s ease-in-out infinite;
+}
+.anim-tsunami {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: waveSurge 2.8s ease-in-out infinite;
+}
+.anim-tremor {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: gentleTremor 1.6s ease-in-out infinite;
+}
+.anim-fault-slip {
+  animation: faultSlipUp 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.anim-mountain {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: mountainUplift 3.4s ease-in-out infinite;
+}
+.anim-plume {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: plumeFloat 2.4s ease-out infinite;
+}
+
+/* Custom Range Slider Styling */
+input[type='range'].geo-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.25);
+  outline: none;
+}
+
+input[type='range'].geo-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #F59E0B;
+  border: 2px solid #FFFBEB;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  transition: transform 120ms ease;
+}
+
+input[type='range'].geo-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+@keyframes dioramaKenBurns {
+  0%, 100% {
+    transform: scale(1.03) translate3d(0px, 0px, 0px);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-4px, -3px, 0px);
+  }
+}
+
+@keyframes arrowPulseRight {
+  0%, 100% {
+    transform: translateX(0px);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateX(7px);
+    opacity: 1;
+  }
+}
+
+@keyframes arrowPulseLeft {
+  0%, 100% {
+    transform: translateX(0px);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateX(-7px);
+    opacity: 1;
+  }
+}
+
+@keyframes dashFlow {
+  0% {
+    stroke-dashoffset: 36;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.anim-diorama-float {
+  animation: dioramaKenBurns 11s ease-in-out infinite;
+}
+
+.anim-arrow-right {
+  animation: arrowPulseRight 1.9s ease-in-out infinite;
+}
+
+.anim-arrow-left {
+  animation: arrowPulseLeft 1.9s ease-in-out infinite;
+}
+
+.anim-dash-flow {
+  stroke-dasharray: 8 6;
+  animation: dashFlow 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-wave-1,
+  .anim-wave-2,
+  .anim-wave-3,
+  .anim-drift-left,
+  .anim-drift-right,
+  .anim-magma,
+  .anim-tsunami,
+  .anim-tremor,
+  .anim-fault-slip,
+  .anim-mountain,
+  .anim-plume,
+  .anim-diorama-float,
+  .anim-arrow-right,
+  .anim-arrow-left,
+  .anim-dash-flow {
+    animation: none;
+  }
+}
